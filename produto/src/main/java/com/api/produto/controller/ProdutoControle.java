@@ -38,5 +38,14 @@ public class ProdutoControle {
     public @ResponseBody ProdutoModelo filtrar(@PathVariable Integer codigo){
         return acoes.findByCodigo(codigo);
     }
-
+    // Alterar Produto
+    @RequestMapping(value = "produtos", method = RequestMethod.PUT)
+    public @ResponseBody ProdutoModelo alterar(@RequestBody ProdutoModelo produto){
+        return acoes.save(produto);
+    }
+    // Remover Produto
+    @RequestMapping(value = "produtos/{codigo}", method = RequestMethod.DELETE)
+    public void remover(@PathVariable Integer codigo){
+        acoes.deleteById(codigo);
+    }
 }
