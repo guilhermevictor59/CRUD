@@ -3,7 +3,9 @@ package com.api.produto.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -21,8 +23,14 @@ public class ProdutoControle {
     private ProdutoRepositorio acoes;
 
     //Listar Produto
+    @RequestMapping(value = "/produtos", method = RequestMethod.GET)
     public @ResponseBody List<ProdutoModelo> listar(){
         return acoes.findAll();
+    }
+    // Cadastrar Produto
+    @RequestMapping(value = "/produtos", method = RequestMethod.POST)
+    public @ResponseBody ProdutoModelo cadastrar(@RequestBody ProdutoModelo produto){
+        return acoes.save(produto);
     }
 
 }
