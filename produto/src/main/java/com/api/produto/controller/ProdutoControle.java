@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.api.produto.modelo.ProdutoModelo;
+import com.api.produto.modelo.RespostaModelo;
 import com.api.produto.repository.ProdutoRepositorio;
 
 
@@ -45,7 +46,15 @@ public class ProdutoControle {
     }
     // Remover Produto
     @RequestMapping(value = "produtos/{codigo}", method = RequestMethod.DELETE)
-    public void remover(@PathVariable Integer codigo){
-        acoes.deleteById(codigo);
+    public @ResponseBody RespostaModelo remover(@PathVariable Integer codigo){
+        RespostaModelo resposta = new RespostaModelo();
+        try {
+            ProdutoModelo produto = filtrar(codigo);
+            this.acoes.delete(produto);
+            resposta.setMensagem("Produto removido com sucesso!");
+        } catch (Exception e) {
+            resposta.setMensagem("Falha ao remover o produto!");
+        }
+        return resposta;
     }
 }
