@@ -3,6 +3,7 @@ package com.api.produto.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -31,6 +32,11 @@ public class ProdutoControle {
     @RequestMapping(value = "/produtos", method = RequestMethod.POST)
     public @ResponseBody ProdutoModelo cadastrar(@RequestBody ProdutoModelo produto){
         return acoes.save(produto);
+    }
+    // Filtrar Produtos
+    @RequestMapping(value = "produtos/{codigo}", method = RequestMethod.GET)
+    public @ResponseBody ProdutoModelo filtrar(@PathVariable Integer codigo){
+        return acoes.findByCodigo(codigo);
     }
 
 }
